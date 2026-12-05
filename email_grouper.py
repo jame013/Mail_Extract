@@ -11,7 +11,7 @@ _DATE_PATTERNS = [
     r"\b(on\s+)?\d{1,4}[/\-.]\d{1,2}[/\-.]\d{1,4}",
 ]
 
-SIMILARITY_THRESHOLD = 0.85
+SIMILARITY_THRESHOLD = 0.9
 
 
 def _strip_dates(subject: str) -> str:
@@ -20,12 +20,6 @@ def _strip_dates(subject: str) -> str:
         s = re.sub(pat, " ", s, flags=re.IGNORECASE)
     s = re.sub(r"[()\[\]]", " ", s)
     return re.sub(r"\s+", " ", s).strip(" ,-:")
-
-
-def normalize_subject(subject: str) -> str:
-    s = _strip_dates(subject).lower()
-    s = re.sub(r"\s+(for|-|–|:)\s+", " ", s)
-    return re.sub(r"\s+", " ", s).strip()
 
 
 def position_from_subject(subject: str) -> str:
@@ -37,11 +31,12 @@ def position_from_subject(subject: str) -> str:
 def group_emails(emails: list[Email]) -> dict[str, list[Email]]:
     groups: list[tuple[str, str, list[Email]]] = []
     for e in emails:
-        key = normalize_subject(e.subject)
+        position = position_from_subject(e.subject)
+        key = position.lower()
         for gkey, _, members in groups:
             if SequenceMatcher(None, key, gkey).ratio() >= SIMILARITY_THRESHOLD:
                 members.append(e)
                 break
         else:
-            groups.append((key, position_from_subject(e.subject), [e]))
+            groups.append((key, position, [e]))
     return {label: members for _, label, members in groups}
