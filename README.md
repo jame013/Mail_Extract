@@ -30,5 +30,4 @@ cp .env.example .env   # แล้วใส่ค่าใน .env
 python main.py --demo --dry-run   # ทดสอบด้วยอีเมลตัวอย่าง (sample_emails.json) ไม่ส่งเข้า LINE
 python main.py --dry-run          # อ่าน Gmail จริง แสดงสรุปอย่างเดียว
 python main.py                    # อ่าน Gmail จริง แล้วส่ง LINE
-python main.py --query 'subject:"Interview Appointment" newer_than:7d'
 ```

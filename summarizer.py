@@ -102,6 +102,9 @@ def _extract_with_ai(emails: list[Email], group_name: str) -> list[Interview] | 
         print(f"⚠️  ใช้ Gemini ไม่ได้: {reason}\n    -> เปลี่ยนไปใช้ตัวอ่านแบบกฎ (fallback) แทน")
     except (errors.APIError, RuntimeError, ValueError) as e:
         print(f"⚠️  Gemini อ่านกลุ่ม {group_name!r} ไม่สำเร็จ ({type(e).__name__}: {e}) -> ใช้ fallback")
+    except Exception as e:
+        _ai_disabled = True
+        print(f"⚠️  เชื่อมต่อ Gemini ไม่ได้ ({type(e).__name__}: {e})\n    -> เปลี่ยนไปใช้ตัวอ่านแบบกฎ (fallback) แทน")
     return None
 
 
