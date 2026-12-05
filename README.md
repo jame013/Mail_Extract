@@ -11,6 +11,7 @@ Gmail API ──> gmail_reader.py ──> email_grouper.py ──> summarizer.py
 ## Install
 
 ```bash
+python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 cp .env.example .env   # แล้วใส่ค่าใน .env
